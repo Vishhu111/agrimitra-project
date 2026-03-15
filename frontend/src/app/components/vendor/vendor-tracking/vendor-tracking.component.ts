@@ -28,6 +28,19 @@ export class VendorTrackingComponent implements OnInit {
     });
   }
 
+  payForOrder(orderId: number) {
+      this.api.payForOrder(orderId).subscribe({
+          next: () => {
+              const idx = this.trackingOrders.findIndex(o => o.id === orderId);
+              if(idx > -1) {
+                  this.trackingOrders[idx].paymentStatus = 'VERIFYING';
+                  this.showMessage('Payment initiated. Waiting for admin verification.', 'success');
+              }
+          },
+          error: (err) => this.showMessage('Failed to complete payment.', 'error')
+      });
+  }
+
   confirmDelivery(orderId: number) {
       if(confirm('Are you sure you want to mark this delivery as Confirmed? This will notify the Admin that the produce has reached your location and close the order.')) {
           this.api.confirmDelivery(orderId).subscribe({

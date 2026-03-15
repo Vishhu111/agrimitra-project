@@ -22,9 +22,7 @@ export class AuthService {
   }
 
   register(data: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, data).pipe(
-      tap((res: any) => this.setSession(res))
-    );
+    return this.http.post(`${this.apiUrl}/register`, data);
   }
 
   login(credentials: any): Observable<any> {

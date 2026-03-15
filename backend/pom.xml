@@ -15,7 +15,7 @@
     <description>Backend for Agri Mitra Project</description>
     <properties>
         <java.version>17</java.version>
-        <lombok.version>1.18.36</lombok.version>
+        <lombok.version>1.18.30</lombok.version>
     </properties>
     <dependencies>
         <dependency>

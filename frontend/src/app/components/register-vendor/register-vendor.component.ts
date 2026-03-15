@@ -13,13 +13,16 @@ export class RegisterVendorComponent implements OnInit {
   errorMessage = '';
   successMessage = '';
   accountId = '';
+  
+  showPassword = false;
+  showConfirmPassword = false;
 
   constructor(private fb: FormBuilder, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
-      companyName: ['', Validators.required],
-      ownerName: ['', Validators.required],
+      companyName: ['', [Validators.required, Validators.maxLength(100)]],
+      ownerName: ['', [Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z\\s]+$')]],
       contactNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       email: ['', [Validators.required, Validators.email]],
       address: ['', Validators.required],
@@ -29,6 +32,34 @@ export class RegisterVendorComponent implements OnInit {
   }
 
   get f() { return this.registerForm.controls; }
+  
+  togglePasswordVisibility(): void {
+      this.showPassword = !this.showPassword;
+  }
+  
+  toggleConfirmPasswordVisibility(): void {
+      this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  allowLettersOnly(event: KeyboardEvent): boolean {
+    const charCode = event.key.charCodeAt(0);
+    // Allow A-Z, a-z, and Space
+    if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122) || charCode === 32) {
+      return true;
+    }
+    event.preventDefault();
+    return false;
+  }
+
+  allowNumbersOnly(event: KeyboardEvent): boolean {
+    const charCode = event.key.charCodeAt(0);
+    // Allow 0-9
+    if (charCode >= 48 && charCode <= 57) {
+      return true;
+    }
+    event.preventDefault();
+    return false;
+  }
 
   strongPasswordValidator(control: AbstractControl): ValidationErrors | null {
     const value = control.value;

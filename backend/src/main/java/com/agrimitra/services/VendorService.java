@@ -34,8 +34,10 @@ public class VendorService {
         Product product = productRepository.findById(request.getProductId())
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
-        if(request.getAmount() < product.getMinimumPrice()) {
-            throw new RuntimeException("Bid amount is less than the minimum price set by farmer.");
+        Double markedUpMinimumPrice = product.getMinimumPrice() * 1.02;
+
+        if(request.getAmount() < markedUpMinimumPrice) {
+            throw new RuntimeException("Bid amount is less than the minimum price.");
         }
 
         Bid bid = new Bid();
@@ -64,7 +66,7 @@ public class VendorService {
     public com.agrimitra.entities.Order payOrder(Long orderId) {
         com.agrimitra.entities.Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new RuntimeException("Order not found"));
-        order.setPaymentStatus("COMPLETED");
+        order.setPaymentStatus("VERIFYING");
         return orderRepository.save(order);
     }
     

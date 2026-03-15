@@ -35,7 +35,7 @@ export class DeliveryManagementComponent implements OnInit {
   
   calculatePending(): void {
       this.pendingActionCount = this.allOrders.filter(o => 
-          o.paymentStatus === 'PENDING' || o.deliveryStatus === 'PENDING').length;
+          o.paymentStatus === 'COMPLETED' && o.deliveryStatus === 'PENDING').length;
   }
 
   updateStatus(orderId: number, type: 'PAYMENT' | 'DELIVERY'): void {

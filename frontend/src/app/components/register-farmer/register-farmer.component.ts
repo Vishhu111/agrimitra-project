@@ -13,13 +13,16 @@ export class RegisterFarmerComponent implements OnInit {
   errorMessage = '';
   successMessage = '';
   accountId = '';
+  
+  showPassword = false;
+  showConfirmPassword = false;
 
   constructor(private fb: FormBuilder, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.registerForm = this.fb.group({
-      firstName: ['', [Validators.required, Validators.maxLength(50)]],
-      lastName: ['', [Validators.required, Validators.maxLength(50)]],
+      firstName: ['', [Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z\\s]+$')]],
+      lastName: ['', [Validators.required, Validators.maxLength(50), Validators.pattern('^[a-zA-Z\\s]+$')]],
       aadharNumber: ['', [Validators.required, Validators.pattern('^[0-9]{12}$')]],
       contactNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       email: ['', [Validators.pattern('^[a-zA-Z0-9._%+-]+@gmail\\.com$')]],
@@ -30,6 +33,34 @@ export class RegisterFarmerComponent implements OnInit {
   }
 
   get f() { return this.registerForm.controls; }
+
+  togglePasswordVisibility(): void {
+      this.showPassword = !this.showPassword;
+  }
+  
+  toggleConfirmPasswordVisibility(): void {
+      this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  allowLettersOnly(event: KeyboardEvent): boolean {
+    const charCode = event.key.charCodeAt(0);
+    // Allow A-Z, a-z, and Space
+    if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122) || charCode === 32) {
+      return true;
+    }
+    event.preventDefault();
+    return false;
+  }
+
+  allowNumbersOnly(event: KeyboardEvent): boolean {
+    const charCode = event.key.charCodeAt(0);
+    // Allow 0-9
+    if (charCode >= 48 && charCode <= 57) {
+      return true;
+    }
+    event.preventDefault();
+    return false;
+  }
 
   // Custom Validator for Strong Password
   strongPasswordValidator(control: AbstractControl): ValidationErrors | null {

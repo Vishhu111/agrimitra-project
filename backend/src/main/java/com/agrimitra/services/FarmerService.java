@@ -46,4 +46,9 @@ public class FarmerService {
                 .orElseThrow(() -> new RuntimeException("Farmer not found"));
         return orderRepository.findByWinningBidProductFarmerId(farmer.getId());
     }
+
+    public ApplicationUser getProfile(String accountId) {
+        return userRepository.findByAccountId(accountId)
+                .orElseThrow(() -> new RuntimeException("Farmer not found"));
+    }
 }

@@ -13,6 +13,7 @@ export class LoginComponent implements OnInit {
   isLoading = false;
   errorMessage = '';
   returnUrl = '';
+  showPassword = false;
 
   constructor(
     private fb: FormBuilder,
@@ -34,6 +35,10 @@ export class LoginComponent implements OnInit {
   }
 
   get f() { return this.loginForm.controls; }
+  
+  togglePasswordVisibility(): void {
+      this.showPassword = !this.showPassword;
+  }
 
   onSubmit(): void {
     if (this.loginForm.invalid) return;

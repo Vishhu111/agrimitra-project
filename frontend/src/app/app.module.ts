@@ -32,6 +32,8 @@ import { VendorDashboardComponent } from './components/vendor/vendor-dashboard/v
 import { AvailableProductsComponent } from './components/vendor/available-products/available-products.component';
 import { MyBidsComponent } from './components/vendor/my-bids/my-bids.component';
 import { VendorTrackingComponent } from './components/vendor/vendor-tracking/vendor-tracking.component';
+import { VendorPaymentsComponent } from './components/vendor/vendor-payments/vendor-payments.component';
+import { AdminPaymentsComponent } from './components/admin/admin-payments/admin-payments.component';
 
 @NgModule({
   declarations: [
@@ -51,7 +53,9 @@ import { VendorTrackingComponent } from './components/vendor/vendor-tracking/ven
     VendorDashboardComponent,
     AvailableProductsComponent,
     MyBidsComponent,
-    VendorTrackingComponent
+    VendorTrackingComponent,
+    VendorPaymentsComponent,
+    AdminPaymentsComponent
   ],
   imports: [
     BrowserModule,

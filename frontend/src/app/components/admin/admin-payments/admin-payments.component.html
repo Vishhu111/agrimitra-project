@@ -1,0 +1,99 @@
+<div class="py-8">
+  <div class="mb-6 flex justify-between items-center bg-agri-dark text-white p-6 rounded-lg shadow-md bg-gradient-to-r from-emerald-800 to-teal-700">
+      <div>
+        <h2 class="text-3xl font-bold">Payment Verification Engine</h2>
+        <p class="text-emerald-100 mt-1">Verify vendor payments securely from this centralized location.</p>
+      </div>
+  </div>
+
+  <div *ngIf="message" class="p-4 mb-6 text-sm rounded-lg"
+       [ngClass]="messageType === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
+      {{ message }}
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg overflow-hidden border border-gray-100">
+      <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+          <h3 class="text-xl font-bold text-gray-800">Payment Queue</h3>
+          <div class="flex space-x-2">
+              <span class="inline-flex items-center bg-yellow-100 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+                  Pending Verification: {{ pendingVerificationCount }}
+              </span>
+          </div>
+      </div>
+      
+      <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-500">
+              <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                  <tr>
+                      <th scope="col" class="px-6 py-4">Order Details</th>
+                      <th scope="col" class="px-6 py-4">Participants</th>
+                      <th scope="col" class="px-6 py-4">Financials</th>
+                      <th scope="col" class="px-6 py-4 text-center">Status</th>
+                      <th scope="col" class="px-6 py-4 text-center">Action</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let order of allOrders" class="bg-white border-b hover:bg-gray-50">
+                      <td class="px-6 py-4">
+                          <p class="font-bold text-gray-900 text-base">#ORD-{{ order.id }}</p>
+                          <p class="text-xs text-gray-600 mt-1">{{ order.winningBid?.product?.name }}</p>
+                          <p class="text-xs text-gray-500">{{ order.winningBid?.product?.quantity }} Qt</p>
+                      </td>
+                      <td class="px-6 py-4">
+                          <p class="text-sm"><span class="text-gray-400">Farmer:</span> <span class="font-bold text-gray-800">{{ order.winningBid?.product?.farmer?.firstName }}</span></p>
+                          <p class="text-sm mt-1"><span class="text-gray-400">Vendor:</span> <span class="font-bold text-gray-800">{{ order.winningBid?.vendor?.companyName }}</span></p>
+                      </td>
+                      <td class="px-6 py-4">
+                          <div class="text-sm">
+                              <span class="block text-gray-800 font-bold">Total Vendor Pays: ₹{{ order.winningBid?.amount }}</span>
+                              <span class="block text-red-500 mt-1">Platform Cut: -₹{{ order.commission }}</span>
+                              <span class="block text-green-600 mt-1">Final to Farmer: ₹{{ order.finalAmountToFarmer }}</span>
+                          </div>
+                      </td>
+                      <td class="px-6 py-4 text-center flex flex-col items-center">
+                          <span class="px-3 py-1 text-[10px] uppercase font-bold rounded-full w-full max-w-[120px] text-center"
+                              [ngClass]="{
+                                  'bg-green-100 text-green-800': order.paymentStatus === 'COMPLETED',
+                                  'bg-yellow-100 text-yellow-800': order.paymentStatus === 'VERIFYING',
+                                  'bg-red-100 text-red-800': order.paymentStatus === 'PENDING'
+                              }">
+                              {{ order.paymentStatus }}
+                          </span>
+                      </td>
+                      <td class="px-6 py-4 text-center">
+                          <div *ngIf="order.paymentStatus === 'PENDING'">
+                              <span class="text-xs text-gray-500 italic block">Awaiting Vendor Action</span>
+                          </div>
+                          
+                          <button *ngIf="order.paymentStatus === 'VERIFYING'"
+                                  (click)="updatePaymentStatus(order.id)"
+                                  class="w-full text-white bg-green-500 hover:bg-green-600 font-medium rounded text-xs px-2 py-2 mb-2 transition-colors">
+                              Mark as Paid
+                          </button>
+                          
+                          <div *ngIf="order.paymentStatus === 'COMPLETED'">
+                              <span class="text-xs text-green-600 font-bold flex items-center justify-center">
+                                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                  Verified
+                              </span>
+                              <a routerLink="/admin/delivery" class="text-indigo-600 hover:text-indigo-800 font-medium text-[10px] underline mt-2 block w-full text-center uppercase">
+                                  Manage Delivery ->
+                              </a>
+                          </div>
+                      </td>
+                  </tr>
+                  
+                  <tr *ngIf="allOrders.length === 0">
+                      <td colspan="5" class="px-6 py-10 text-center text-gray-500">
+                          <svg class="mx-auto h-12 w-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                          </svg>
+                          <p class="text-lg">No Orders in System</p>
+                          <p class="text-sm mt-1">Once auctions settle, they appear here.</p>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+</div>

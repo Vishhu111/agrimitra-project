@@ -12,10 +12,20 @@ export class FarmerDashboardComponent implements OnInit {
   pendingProducts = 0;
   approvedProducts = 0;
 
+  farmerProfile: any = null;
+
   constructor(private api: ApiService) {}
 
   ngOnInit(): void {
+    this.fetchProfile();
     this.fetchProducts();
+  }
+
+  fetchProfile(): void {
+    this.api.getFarmerProfile().subscribe({
+      next: (data) => this.farmerProfile = data,
+      error: (err) => console.error('Error fetching profile', err)
+    });
   }
 
   fetchProducts(): void {

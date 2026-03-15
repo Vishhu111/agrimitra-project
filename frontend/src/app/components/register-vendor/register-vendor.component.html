@@ -9,6 +9,9 @@
         <span class="font-medium">Success!</span> {{ successMessage }}
         <br>
         <span class="font-bold text-lg mt-2 block">Your Account ID: {{ accountId }}</span>
+        <div class="mt-4 text-center">
+            <a routerLink="/login" class="inline-block text-white bg-agri-green hover:bg-agri-dark focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Proceed to Login</a>
+        </div>
       </div>
       
       <form *ngIf="!successMessage" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
@@ -16,41 +19,56 @@
           <div class="grid gap-6 mb-6 md:grid-cols-2">
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Company Name</label>
-                  <input formControlName="companyName" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <input formControlName="companyName" type="text" maxlength="100" (keypress)="allowLettersOnly($event)" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <p *ngIf="f['companyName'].touched && f['companyName'].errors?.['required']" class="text-sm text-red-600">Company name is required</p>
               </div>
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Owner Name</label>
-                  <input formControlName="ownerName" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <input formControlName="ownerName" type="text" maxlength="50" (keypress)="allowLettersOnly($event)" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <p *ngIf="f['ownerName'].touched && f['ownerName'].errors?.['required']" class="text-sm text-red-600">Owner name is required</p>
+                  <p *ngIf="f['ownerName'].touched && f['ownerName'].errors?.['pattern']" class="text-sm text-red-600">Only letters are allowed</p>
               </div>
           </div>
 
           <div class="grid gap-6 mb-6 md:grid-cols-2">
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Business Email</label>
-                  <input formControlName="email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <input formControlName="email" type="email" maxlength="100" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
               </div> 
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Contact Number</label>
-                  <input formControlName="contactNumber" type="tel" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="10 Digit Number" required>
+                  <input formControlName="contactNumber" type="tel" maxlength="10" (keypress)="allowNumbersOnly($event)" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" placeholder="10 Digit Number" required>
               </div>
           </div>
           
           <div class="mb-6">
               <label class="block mb-2 text-sm font-medium text-gray-900">Business Address</label>
-              <input formControlName="address" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+              <input formControlName="address" type="text" maxlength="100" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
           </div>
 
           <div class="grid gap-6 mb-6 md:grid-cols-2">
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Password</label>
-                  <input formControlName="password" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <div class="relative">
+                      <input formControlName="password" [type]="showPassword ? 'text' : 'password'" maxlength="30" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5 pr-10" required>
+                      <button type="button" (click)="togglePasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-700">
+                          <svg *ngIf="!showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                          <svg *ngIf="showPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.29 3.29m0 0a9.96 9.96 0 013.784-1.928M15 5.25a10 10 0 014.908 3.722c1.273 4.057 1.273 8.167-.45 10.612M21 21l-3.29-3.29"></path></svg>
+                      </button>
+                  </div>
                   <p *ngIf="f['password'].touched && f['password'].invalid" class="text-sm text-red-600 mt-1">
                       Must be 6-30 chars, include upper, lower, digit, and special char.
                   </p>
               </div>
               <div>
                   <label class="block mb-2 text-sm font-medium text-gray-900">Confirm password</label>
-                  <input formControlName="confirmPassword" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5" required>
+                  <div class="relative">
+                      <input formControlName="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" maxlength="30" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-agri-green focus:border-agri-green block w-full p-2.5 pr-10" required>
+                      <button type="button" (click)="toggleConfirmPasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-700">
+                          <svg *ngIf="!showConfirmPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                          <svg *ngIf="showConfirmPassword" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.29 3.29m0 0a9.96 9.96 0 013.784-1.928M15 5.25a10 10 0 014.908 3.722c1.273 4.057 1.273 8.167-.45 10.612M21 21l-3.29-3.29"></path></svg>
+                      </button>
+                  </div>
                   <p *ngIf="registerForm.errors?.['passwordMismatch'] && f['confirmPassword'].touched" class="text-sm text-red-600 mt-1">Passwords do not match.</p>
               </div>
           </div>

@@ -81,14 +81,17 @@ public class AdminService {
         order.setDeliveryStatus("PENDING");
         
         // Calculate financials
-        Double bidAmount = winningBid.getAmount();
+        // Calculate financials with 2% hidden vendor commission
+        Double bidAmount = winningBid.getAmount(); // Admin sees full bid with commission
+        Double baseAmount = bidAmount / 1.02; // What farmer actually asked for + their extra margin
+        Double commission = bidAmount - baseAmount; // 2% markup Admin takes
+        
         Double deliveryCharges = 1500.0; // Mock fixed delivery charge or could be dynamic
         order.setAmountPaidByVendor(bidAmount + deliveryCharges);
         order.setDeliveryCharges(deliveryCharges);
         
-        Double commission = bidAmount * 0.02; // 2% Admin Commission
         order.setCommission(commission);
-        order.setFinalAmountToFarmer(bidAmount - commission);
+        order.setFinalAmountToFarmer(baseAmount);
         
         order.setCurrentLocation(product.getLocation());
         order.setEstimatedDeliveryTime("3 Days");

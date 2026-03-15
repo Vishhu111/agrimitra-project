@@ -1,0 +1,80 @@
+<div class="py-8">
+  <div class="mb-6 flex justify-between items-end">
+      <div>
+          <h2 class="text-2xl font-bold text-agri-dark">Auction Payment Center</h2>
+          <p class="text-gray-500 mt-1">Manage payments for all successfully won auctions securely.</p>
+      </div>
+  </div>
+
+  <div *ngIf="message" class="p-4 mb-6 text-sm rounded-lg"
+       [ngClass]="messageType === 'success' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'">
+      {{ message }}
+  </div>
+
+  <div class="bg-white shadow-md rounded-lg overflow-hidden border border-gray-100">
+      <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-500">
+              <thead class="text-xs text-gray-700 uppercase bg-gray-50 border-b">
+                  <tr>
+                      <th scope="col" class="px-6 py-4">Order Ref & Product</th>
+                      <th scope="col" class="px-6 py-4">Total Amount</th>
+                      <th scope="col" class="px-6 py-4 text-center">Payment Status</th>
+                      <th scope="col" class="px-6 py-4 text-center">Action</th>
+                  </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                  <tr *ngFor="let order of paymentOrders" class="hover:bg-gray-50">
+                      <td class="px-6 py-4">
+                          <p class="font-bold text-gray-900 border-b border-gray-200 pb-1 mb-1 inline-block">#ORD-{{ order.id }}</p>
+                          <p class="font-semibold text-agri-dark text-base">{{ order.winningBid?.product?.name }}</p>
+                          <p class="text-xs text-gray-500">{{ order.winningBid?.product?.quantity }} Quintals</p>
+                      </td>
+                      <td class="px-6 py-4">
+                          <p class="font-bold text-2xl text-green-600">₹{{ order.winningBid?.amount }}</p>
+                      </td>
+                      <td class="px-6 py-4 text-center">
+                          <div *ngIf="order.paymentStatus === 'PENDING'">
+                              <span class="px-3 py-1 text-xs font-bold uppercase rounded-full bg-red-100 text-red-800 tracking-wide border border-red-200 shadow-sm">Outstanding</span>
+                          </div>
+                          <div *ngIf="order.paymentStatus === 'VERIFYING'">
+                              <span class="px-3 py-1 text-xs font-bold uppercase rounded-full bg-yellow-100 text-yellow-800 tracking-wide border border-yellow-200">Verifying</span>
+                          </div>
+                          <div *ngIf="order.paymentStatus === 'COMPLETED'">
+                              <span class="px-3 py-1 text-xs font-bold uppercase rounded-full bg-green-100 text-green-800 tracking-wide border border-green-200">Payment Completed</span>
+                          </div>
+                      </td>
+                      <td class="px-6 py-4 text-center">
+                          <div *ngIf="order.paymentStatus === 'PENDING'">
+                              <button (click)="payForOrder(order.id)" class="text-white bg-green-500 hover:bg-green-600 focus:ring-4 focus:ring-green-300 font-medium rounded text-xs px-4 py-3 w-full transition-transform transform active:scale-95 shadow-sm">
+                                  <svg class="w-5 h-5 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                  Pay ₹{{ order.winningBid?.amount }}
+                              </button>
+                          </div>
+                          
+                          <div *ngIf="order.paymentStatus === 'VERIFYING'">
+                              <span class="text-xs text-gray-500 italic block mt-2 text-center">Waiting on Admin Review...</span>
+                          </div>
+
+                          <div *ngIf="order.paymentStatus === 'COMPLETED'">
+                              <span class="text-xs text-green-600 font-bold block mt-2 text-center">Paid Successfully</span>
+                              <a routerLink="/vendor/tracking" class="text-indigo-600 hover:text-indigo-800 font-medium text-xs underline mt-2 block w-full text-center">
+                                  Track Delivery ->
+                              </a>
+                          </div>
+                      </td>
+                  </tr>
+                  
+                  <tr *ngIf="paymentOrders.length === 0">
+                      <td colspan="4" class="p-8 text-center text-gray-500">
+                          <svg class="mx-auto h-12 w-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                          </svg>
+                          <p class="text-lg">No Financial History</p>
+                          <p class="text-sm mt-1">Win auctions to start processing payments here.</p>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+  </div>
+</div>

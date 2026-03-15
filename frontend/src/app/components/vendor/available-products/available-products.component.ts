@@ -24,8 +24,11 @@ export class AvailableProductsComponent implements OnInit {
   fetchProducts(): void {
     this.api.getAvailableProducts().subscribe({
         next: (data) => {
-            // Vendors only see APPROVED products
-            this.availableProducts = data.filter((p: any) => p.status === 'APPROVED');
+            // Vendors only see APPROVED products and prices marked up by 2% commission
+            this.availableProducts = data.filter((p: any) => p.status === 'APPROVED').map((p: any) => ({
+                ...p,
+                minimumPrice: p.minimumPrice * 1.02
+            }));
         },
         error: (err) => console.error('Error fetching available products', err)
     });

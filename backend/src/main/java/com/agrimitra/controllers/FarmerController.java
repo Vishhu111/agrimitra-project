@@ -36,4 +36,10 @@ public class FarmerController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         return ResponseEntity.ok(farmerService.getMyPayments(auth.getName()));
     }
+
+    @GetMapping("/profile")
+    public ResponseEntity<com.agrimitra.entities.ApplicationUser> getProfile() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return ResponseEntity.ok(farmerService.getProfile(auth.getName()));
+    }
 }

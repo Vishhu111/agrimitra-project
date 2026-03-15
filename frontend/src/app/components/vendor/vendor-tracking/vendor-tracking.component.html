@@ -44,20 +44,42 @@
                               <span class="font-medium text-blue-600">Dispatched</span>
                               <span class="font-medium" [ngClass]="order.deliveryStatus === 'DELIVERED' ? 'text-blue-600' : (order.deliveryStatus === 'COMPLETED' ? 'text-green-600' : 'text-gray-400 text-opacity-50')">{{ order.deliveryStatus === 'COMPLETED' ? 'Confirmed' : 'Delivered' }}</span>
                           </div>
+
+                          <div *ngIf="order.paymentStatus === 'PENDING'" class="mt-3 text-center">
+                              <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-full bg-red-100 text-red-800 tracking-wide border border-red-200 shadow-sm mt-1 inline-block">Payment Outstanding</span>
+                          </div>
+                          <div *ngIf="order.paymentStatus === 'VERIFYING'" class="mt-3 text-center">
+                              <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-full bg-yellow-100 text-yellow-800 tracking-wide border border-yellow-200 mt-1 inline-block">Verifying Payment</span>
+                          </div>
+                          <div *ngIf="order.paymentStatus === 'COMPLETED'" class="mt-3 text-center">
+                              <span class="px-2 py-1 text-[10px] font-bold uppercase rounded-full bg-green-100 text-green-800 tracking-wide border border-green-200 mt-1 inline-block">Payment Completed</span>
+                          </div>
                       </td>
                       <td class="px-6 py-4 text-center">
-                          <div *ngIf="order.deliveryStatus === 'PENDING'">
-                              <span class="text-xs text-gray-500 italic block mt-2">Waiting for Admin to Dispatch</span>
+                          <div *ngIf="order.paymentStatus === 'PENDING'">
+                              <a routerLink="/vendor/payments" class="text-indigo-600 hover:text-indigo-800 font-medium text-xs underline decoration-indigo-300 underline-offset-2">
+                                  Go to Payments Tab
+                              </a>
                           </div>
                           
-                          <div *ngIf="order.deliveryStatus === 'DELIVERED'">
-                              <span class="text-xs text-blue-600 font-bold block mb-2">🚚 Admin Marked as Delivered</span>
-                              <button (click)="confirmDelivery(order.id)" class="text-white bg-indigo-500 hover:bg-indigo-600 focus:ring-4 focus:ring-indigo-300 font-medium rounded text-xs px-3 py-2 w-full">
+                          <div *ngIf="order.paymentStatus === 'VERIFYING'">
+                              <a routerLink="/vendor/payments" class="text-amber-600 hover:text-amber-800 font-medium text-xs underline decoration-amber-300 underline-offset-2">
+                                  Go to Payments Tab 
+                              </a>
+                          </div>
+
+                          <div *ngIf="order.paymentStatus === 'COMPLETED' && order.deliveryStatus === 'PENDING'">
+                              <span class="text-xs text-gray-500 italic block mt-2 text-center">Waiting for Admin to Dispatch</span>
+                          </div>
+                          
+                          <div *ngIf="order.paymentStatus === 'COMPLETED' && order.deliveryStatus === 'DELIVERED'">
+                              <span class="text-xs text-blue-600 font-bold block mb-2 text-center">🚚 Admin Marked as Delivered</span>
+                              <button (click)="confirmDelivery(order.id)" class="text-white bg-indigo-500 hover:bg-indigo-600 focus:ring-4 focus:ring-indigo-300 font-medium rounded text-xs px-3 py-2 w-full transition-transform transform active:scale-95 shadow-sm">
                                   Confirm Receipt
                               </button>
                           </div>
                           
-                          <div *ngIf="order.deliveryStatus === 'COMPLETED' && !order.isRated" class="flex flex-col items-center space-y-2 mt-2">
+                          <div *ngIf="order.paymentStatus === 'COMPLETED' && order.deliveryStatus === 'COMPLETED' && !order.isRated" class="flex flex-col items-center space-y-2 mt-2">
                               <span class="text-xs text-green-600 font-bold block w-full text-center">✅ Delivery Confirmed</span>
                               <div class="flex items-center space-x-1 w-full justify-center">
                                   <label class="text-xs text-gray-600 font-medium">Stars:</label>

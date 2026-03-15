@@ -24,6 +24,10 @@ export class ApiService {
     return this.http.get(`${this.apiUrl}/farmer/payments`);
   }
 
+  getFarmerProfile(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/farmer/profile`);
+  }
+
   // Admin Endpoints
   getPendingProducts(): Observable<any> {
       return this.http.get(`${this.apiUrl}/admin/products/pending`);
@@ -65,6 +69,9 @@ export class ApiService {
   }
   getMyOrders(): Observable<any> {
       return this.http.get(`${this.apiUrl}/vendor/orders`);
+  }
+  payForOrder(orderId: number): Observable<any> {
+      return this.http.post(`${this.apiUrl}/vendor/orders/${orderId}/pay`, {});
   }
   submitRating(orderId: number, stars: number): Observable<any> {
       return this.http.post(`${this.apiUrl}/vendor/orders/${orderId}/rate?stars=${stars}`, {});

@@ -18,11 +18,15 @@ import { AdminDashboardComponent } from './components/admin/admin-dashboard/admi
 import { BiddingPanelComponent } from './components/admin/bidding-panel/bidding-panel.component';
 import { DeliveryManagementComponent } from './components/admin/delivery-management/delivery-management.component';
 
+import { AdminPaymentsComponent } from './components/admin/admin-payments/admin-payments.component';
+
 // Vendor Components
 import { VendorDashboardComponent } from './components/vendor/vendor-dashboard/vendor-dashboard.component';
 import { AvailableProductsComponent } from './components/vendor/available-products/available-products.component';
 import { MyBidsComponent } from './components/vendor/my-bids/my-bids.component';
 import { VendorTrackingComponent } from './components/vendor/vendor-tracking/vendor-tracking.component';
+import { VendorPaymentsComponent } from './components/vendor/vendor-payments/vendor-payments.component';
+
 
 // Guards
 import { AuthGuard } from './guards/auth.guard';
@@ -82,6 +86,12 @@ const routes: Routes = [
       canActivate: [AuthGuard, RoleGuard],
       data: { role: 'ROLE_ADMIN' }
   },
+  { 
+      path: 'admin/payments', 
+      component: AdminPaymentsComponent,
+      canActivate: [AuthGuard, RoleGuard],
+      data: { role: 'ROLE_ADMIN' }
+  },
 
   // Vendor Routes
   { 
@@ -105,6 +115,12 @@ const routes: Routes = [
   { 
       path: 'vendor/tracking', 
       component: VendorTrackingComponent,
+      canActivate: [AuthGuard, RoleGuard],
+      data: { role: 'ROLE_VENDOR' }
+  },
+  { 
+      path: 'vendor/payments', 
+      component: VendorPaymentsComponent,
       canActivate: [AuthGuard, RoleGuard],
       data: { role: 'ROLE_VENDOR' }
   },
